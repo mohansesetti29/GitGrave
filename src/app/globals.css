@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --green-glow: #00ff41;
+  --dead-green: #1a3a1a;
+  --stone-gray: #8a8a8a;
+  --fog-white: rgba(200,220,200,0.03);
+  --blood-red: #8b0000;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #000;
+  color: #ccc;
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.font-gothic { font-family: 'UnifrakturMaguntia', cursive; }
+.font-mono { font-family: 'Share Tech Mono', monospace; }
+.font-serif { font-family: 'Crimson Pro', serif; }
+
+.glitch {
+  animation: glitch 0.3s steps(2) forwards;
+}
+
+@keyframes glitch {
+  0%   { transform: translate(0); filter: none; }
+  20%  { transform: translate(-3px, 1px); filter: hue-rotate(90deg); }
+  40%  { transform: translate(3px, -1px); filter: hue-rotate(180deg); clip-path: inset(10% 0 40% 0); }
+  60%  { transform: translate(-2px, 2px); filter: hue-rotate(270deg); }
+  80%  { transform: translate(2px, -2px); filter: none; clip-path: inset(60% 0 10% 0); }
+  100% { transform: translate(0); filter: none; clip-path: none; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.85; }
+  75%       { opacity: 0.95; }
+}
+
+.scanline::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: rgba(0,255,65,0.03);
+  animation: scanline 6s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.panel-enter {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.glow-green {
+  text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41;
+}
+
+.glow-green-box {
+  box-shadow: 0 0 15px rgba(0,255,65,0.2), inset 0 0 15px rgba(0,255,65,0.05);
+}
